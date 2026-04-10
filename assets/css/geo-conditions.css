@@ -1,0 +1,63 @@
+/**
+ * geo-conditions.css — Frontend styles for geo content placeholders.
+ *
+ * Keeps the loading state unobtrusive and prevents layout shift.
+ */
+
+/* ── Loading state ─────────────────────────────────────────────────────────── */
+
+.geo-content-loading {
+    min-height: 1em;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.geo-content-loading .geo-placeholder-text {
+    opacity: 0.5;
+    font-style: italic;
+}
+
+.geo-image-loading {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+/* ── Loaded state ───────────────────────────────────────────────────────────── */
+
+.geo-content-loaded {
+    opacity: 1;
+    animation: geo-fade-in 0.3s ease;
+}
+
+.geo-image-loaded {
+    opacity: 1;
+    animation: geo-fade-in 0.3s ease;
+}
+
+@keyframes geo-fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Hidden elements ────────────────────────────────────────────────────────── */
+
+.geo-hidden {
+    display: none !important;
+}
+
+/* ── Content wrappers ───────────────────────────────────────────────────────── */
+
+.geo-content-wrap,
+.geo-content-ajax-wrap {
+    /* No default styles — inherit from surrounding context. */
+}
+
+.geo-content-text > *:last-child {
+    margin-bottom: 0;
+}
+
+.geo-content-image {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
